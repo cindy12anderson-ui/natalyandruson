@@ -1,9 +1,39 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
-  <url><loc>https://natalyandruson.com/</loc><lastmod>2026-10-15</lastmod></url>
-  <url><loc>https://natalyandruson.com/about</loc><lastmod>2026-10-15</lastmod></url>
-  <url><loc>https://natalyandruson.com/contact</loc><lastmod>2026-10-15</lastmod></url>
-  <url><loc>https://natalyandruson.com/projects/the-linear-apartment</loc><lastmod>2026-10-15</lastmod>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1" xmlns:xhtml="http://www.w3.org/1999/xhtml">
+  <url><loc>https://natalyandruson.com/</loc><lastmod>2026-11-16</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://natalyandruson.com/"/>
+    <xhtml:link rel="alternate" hreflang="he" href="https://natalyandruson.com/he"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://natalyandruson.com/"/>
+  </url>
+  <url><loc>https://natalyandruson.com/he</loc><lastmod>2026-11-16</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://natalyandruson.com/"/>
+    <xhtml:link rel="alternate" hreflang="he" href="https://natalyandruson.com/he"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://natalyandruson.com/"/>
+  </url>
+  <url><loc>https://natalyandruson.com/about</loc><lastmod>2026-11-16</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://natalyandruson.com/about"/>
+    <xhtml:link rel="alternate" hreflang="he" href="https://natalyandruson.com/he/about"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://natalyandruson.com/about"/>
+  </url>
+  <url><loc>https://natalyandruson.com/he/about</loc><lastmod>2026-11-16</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://natalyandruson.com/about"/>
+    <xhtml:link rel="alternate" hreflang="he" href="https://natalyandruson.com/he/about"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://natalyandruson.com/about"/>
+  </url>
+  <url><loc>https://natalyandruson.com/contact</loc><lastmod>2026-11-16</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://natalyandruson.com/contact"/>
+    <xhtml:link rel="alternate" hreflang="he" href="https://natalyandruson.com/he/contact"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://natalyandruson.com/contact"/>
+  </url>
+  <url><loc>https://natalyandruson.com/he/contact</loc><lastmod>2026-11-16</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://natalyandruson.com/contact"/>
+    <xhtml:link rel="alternate" hreflang="he" href="https://natalyandruson.com/he/contact"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://natalyandruson.com/contact"/>
+  </url>
+  <url><loc>https://natalyandruson.com/projects/the-linear-apartment</loc><lastmod>2026-11-16</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://natalyandruson.com/projects/the-linear-apartment"/>
+    <xhtml:link rel="alternate" hreflang="he" href="https://natalyandruson.com/he/projects/the-linear-apartment"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://natalyandruson.com/projects/the-linear-apartment"/>
     <image:image><image:loc>https://natalyandruson.com/images/p3_living_shelving_staircase_hero-1600.webp</image:loc></image:image>
     <image:image><image:loc>https://natalyandruson.com/images/p3_living_sofa_tv-1600.webp</image:loc></image:image>
     <image:image><image:loc>https://natalyandruson.com/images/p3_living_shelving_divider-1600.webp</image:loc></image:image>
@@ -12,7 +42,15 @@
     <image:image><image:loc>https://natalyandruson.com/images/p3_entrance_hallway-1600.webp</image:loc></image:image>
     <image:image><image:loc>https://natalyandruson.com/images/p3_entrance_corridor_living_view-1600.webp</image:loc></image:image>
   </url>
-  <url><loc>https://natalyandruson.com/projects/the-bronze-house</loc><lastmod>2026-10-15</lastmod>
+  <url><loc>https://natalyandruson.com/he/projects/the-linear-apartment</loc><lastmod>2026-11-16</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://natalyandruson.com/projects/the-linear-apartment"/>
+    <xhtml:link rel="alternate" hreflang="he" href="https://natalyandruson.com/he/projects/the-linear-apartment"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://natalyandruson.com/projects/the-linear-apartment"/>
+  </url>
+  <url><loc>https://natalyandruson.com/projects/the-bronze-house</loc><lastmod>2026-11-16</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://natalyandruson.com/projects/the-bronze-house"/>
+    <xhtml:link rel="alternate" hreflang="he" href="https://natalyandruson.com/he/projects/the-bronze-house"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://natalyandruson.com/projects/the-bronze-house"/>
     <image:image><image:loc>https://natalyandruson.com/images/p10_living_garden_hero-1600.webp</image:loc></image:image>
     <image:image><image:loc>https://natalyandruson.com/images/p10_living_from_kitchen-1600.webp</image:loc></image:image>
     <image:image><image:loc>https://natalyandruson.com/images/p10_staircase_media_wall-1600.webp</image:loc></image:image>
@@ -25,7 +63,15 @@
     <image:image><image:loc>https://natalyandruson.com/images/p10_kitchen_galley-1600.webp</image:loc></image:image>
     <image:image><image:loc>https://natalyandruson.com/images/p10_upper_landing-1600.webp</image:loc></image:image>
   </url>
-  <url><loc>https://natalyandruson.com/projects/the-courtyard-villa</loc><lastmod>2026-10-15</lastmod>
+  <url><loc>https://natalyandruson.com/he/projects/the-bronze-house</loc><lastmod>2026-11-16</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://natalyandruson.com/projects/the-bronze-house"/>
+    <xhtml:link rel="alternate" hreflang="he" href="https://natalyandruson.com/he/projects/the-bronze-house"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://natalyandruson.com/projects/the-bronze-house"/>
+  </url>
+  <url><loc>https://natalyandruson.com/projects/the-courtyard-villa</loc><lastmod>2026-11-16</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://natalyandruson.com/projects/the-courtyard-villa"/>
+    <xhtml:link rel="alternate" hreflang="he" href="https://natalyandruson.com/he/projects/the-courtyard-villa"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://natalyandruson.com/projects/the-courtyard-villa"/>
     <image:image><image:loc>https://natalyandruson.com/images/p4_kitchen_courtyard_glass_hero-1600.webp</image:loc></image:image>
     <image:image><image:loc>https://natalyandruson.com/images/p4_exterior_pool_loungers-1600.webp</image:loc></image:image>
     <image:image><image:loc>https://natalyandruson.com/images/p4_exterior_cantilever_hero-1600.webp</image:loc></image:image>
@@ -37,7 +83,15 @@
     <image:image><image:loc>https://natalyandruson.com/images/p4_dining_table_pool_view-1600.webp</image:loc></image:image>
     <image:image><image:loc>https://natalyandruson.com/images/p4_kitchen_galley_pool_doors-1600.webp</image:loc></image:image>
   </url>
-  <url><loc>https://natalyandruson.com/projects/the-sage-house</loc><lastmod>2026-10-15</lastmod>
+  <url><loc>https://natalyandruson.com/he/projects/the-courtyard-villa</loc><lastmod>2026-11-16</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://natalyandruson.com/projects/the-courtyard-villa"/>
+    <xhtml:link rel="alternate" hreflang="he" href="https://natalyandruson.com/he/projects/the-courtyard-villa"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://natalyandruson.com/projects/the-courtyard-villa"/>
+  </url>
+  <url><loc>https://natalyandruson.com/projects/the-sage-house</loc><lastmod>2026-11-16</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://natalyandruson.com/projects/the-sage-house"/>
+    <xhtml:link rel="alternate" hreflang="he" href="https://natalyandruson.com/he/projects/the-sage-house"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://natalyandruson.com/projects/the-sage-house"/>
     <image:image><image:loc>https://natalyandruson.com/images/p2_closet_bedroom_marble_hero-1600.webp</image:loc></image:image>
     <image:image><image:loc>https://natalyandruson.com/images/p2_bedroom_pendant_hero-1600.webp</image:loc></image:image>
     <image:image><image:loc>https://natalyandruson.com/images/p2_bedroom_closet_view-1600.webp</image:loc></image:image>
@@ -50,7 +104,15 @@
     <image:image><image:loc>https://natalyandruson.com/images/p2_bathroom_wood_tub-1600.webp</image:loc></image:image>
     <image:image><image:loc>https://natalyandruson.com/images/p2_bathroom_double_vanity-1600.webp</image:loc></image:image>
   </url>
-  <url><loc>https://natalyandruson.com/projects/the-levanto-house</loc><lastmod>2026-10-15</lastmod>
+  <url><loc>https://natalyandruson.com/he/projects/the-sage-house</loc><lastmod>2026-11-16</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://natalyandruson.com/projects/the-sage-house"/>
+    <xhtml:link rel="alternate" hreflang="he" href="https://natalyandruson.com/he/projects/the-sage-house"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://natalyandruson.com/projects/the-sage-house"/>
+  </url>
+  <url><loc>https://natalyandruson.com/projects/the-levanto-house</loc><lastmod>2026-11-16</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://natalyandruson.com/projects/the-levanto-house"/>
+    <xhtml:link rel="alternate" hreflang="he" href="https://natalyandruson.com/he/projects/the-levanto-house"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://natalyandruson.com/projects/the-levanto-house"/>
     <image:image><image:loc>https://natalyandruson.com/images/p1_bedroom_pool_terrace_hero-1600.webp</image:loc></image:image>
     <image:image><image:loc>https://natalyandruson.com/images/p1_exterior_pool_deck_wall-1600.webp</image:loc></image:image>
     <image:image><image:loc>https://natalyandruson.com/images/p1_exterior_side_walkway_lights-1600.webp</image:loc></image:image>
@@ -63,7 +125,15 @@
     <image:image><image:loc>https://natalyandruson.com/images/p1_bathroom_pedestal_sink-1600.webp</image:loc></image:image>
     <image:image><image:loc>https://natalyandruson.com/images/p1_bathroom_double_vanity-1600.webp</image:loc></image:image>
   </url>
-  <url><loc>https://natalyandruson.com/projects/munters-office</loc><lastmod>2026-10-15</lastmod>
+  <url><loc>https://natalyandruson.com/he/projects/the-levanto-house</loc><lastmod>2026-11-16</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://natalyandruson.com/projects/the-levanto-house"/>
+    <xhtml:link rel="alternate" hreflang="he" href="https://natalyandruson.com/he/projects/the-levanto-house"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://natalyandruson.com/projects/the-levanto-house"/>
+  </url>
+  <url><loc>https://natalyandruson.com/projects/munters-office</loc><lastmod>2026-11-16</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://natalyandruson.com/projects/munters-office"/>
+    <xhtml:link rel="alternate" hreflang="he" href="https://natalyandruson.com/he/projects/munters-office"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://natalyandruson.com/projects/munters-office"/>
     <image:image><image:loc>https://natalyandruson.com/images/p6_workstations_meeting_hero-1600.webp</image:loc></image:image>
     <image:image><image:loc>https://natalyandruson.com/images/p6_private_office_glass-1600.webp</image:loc></image:image>
     <image:image><image:loc>https://natalyandruson.com/images/p6_private_office_logo_wall-1600.webp</image:loc></image:image>
@@ -76,7 +146,15 @@
     <image:image><image:loc>https://natalyandruson.com/images/p6_lounge_acoustic_wall-1600.webp</image:loc></image:image>
     <image:image><image:loc>https://natalyandruson.com/images/p6_lounge_nook-1600.webp</image:loc></image:image>
   </url>
-  <url><loc>https://natalyandruson.com/projects/the-ember-loft</loc><lastmod>2026-10-15</lastmod>
+  <url><loc>https://natalyandruson.com/he/projects/munters-office</loc><lastmod>2026-11-16</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://natalyandruson.com/projects/munters-office"/>
+    <xhtml:link rel="alternate" hreflang="he" href="https://natalyandruson.com/he/projects/munters-office"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://natalyandruson.com/projects/munters-office"/>
+  </url>
+  <url><loc>https://natalyandruson.com/projects/the-ember-loft</loc><lastmod>2026-11-16</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://natalyandruson.com/projects/the-ember-loft"/>
+    <xhtml:link rel="alternate" hreflang="he" href="https://natalyandruson.com/he/projects/the-ember-loft"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://natalyandruson.com/projects/the-ember-loft"/>
     <image:image><image:loc>https://natalyandruson.com/images/p7_fireplace_ember_hero-1600.webp</image:loc></image:image>
     <image:image><image:loc>https://natalyandruson.com/images/p7_living_wide-1600.webp</image:loc></image:image>
     <image:image><image:loc>https://natalyandruson.com/images/p7_living_kitchen_wide-1600.webp</image:loc></image:image>
@@ -89,7 +167,15 @@
     <image:image><image:loc>https://natalyandruson.com/images/p7_home_office_desk-1600.webp</image:loc></image:image>
     <image:image><image:loc>https://natalyandruson.com/images/p7_reading_nook-1600.webp</image:loc></image:image>
   </url>
-  <url><loc>https://natalyandruson.com/projects/the-noir-apartment</loc><lastmod>2026-10-15</lastmod>
+  <url><loc>https://natalyandruson.com/he/projects/the-ember-loft</loc><lastmod>2026-11-16</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://natalyandruson.com/projects/the-ember-loft"/>
+    <xhtml:link rel="alternate" hreflang="he" href="https://natalyandruson.com/he/projects/the-ember-loft"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://natalyandruson.com/projects/the-ember-loft"/>
+  </url>
+  <url><loc>https://natalyandruson.com/projects/the-noir-apartment</loc><lastmod>2026-11-16</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://natalyandruson.com/projects/the-noir-apartment"/>
+    <xhtml:link rel="alternate" hreflang="he" href="https://natalyandruson.com/he/projects/the-noir-apartment"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://natalyandruson.com/projects/the-noir-apartment"/>
     <image:image><image:loc>https://natalyandruson.com/images/p8_living_bar_marble_hero-1600.webp</image:loc></image:image>
     <image:image><image:loc>https://natalyandruson.com/images/p8_kitchen_island_pendant-1600.webp</image:loc></image:image>
     <image:image><image:loc>https://natalyandruson.com/images/p8_kitchen_marble_backsplash-1600.webp</image:loc></image:image>
@@ -104,7 +190,15 @@
     <image:image><image:loc>https://natalyandruson.com/images/p8_kids_room_headboard-1600.webp</image:loc></image:image>
     <image:image><image:loc>https://natalyandruson.com/images/p8_kids_room_desk-1600.webp</image:loc></image:image>
   </url>
-  <url><loc>https://natalyandruson.com/projects/the-travertine-apartment</loc><lastmod>2026-10-15</lastmod>
+  <url><loc>https://natalyandruson.com/he/projects/the-noir-apartment</loc><lastmod>2026-11-16</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://natalyandruson.com/projects/the-noir-apartment"/>
+    <xhtml:link rel="alternate" hreflang="he" href="https://natalyandruson.com/he/projects/the-noir-apartment"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://natalyandruson.com/projects/the-noir-apartment"/>
+  </url>
+  <url><loc>https://natalyandruson.com/projects/the-travertine-apartment</loc><lastmod>2026-11-16</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://natalyandruson.com/projects/the-travertine-apartment"/>
+    <xhtml:link rel="alternate" hreflang="he" href="https://natalyandruson.com/he/projects/the-travertine-apartment"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://natalyandruson.com/projects/the-travertine-apartment"/>
     <image:image><image:loc>https://natalyandruson.com/images/p9_kitchen_dining_pendant_hero-1600.webp</image:loc></image:image>
     <image:image><image:loc>https://natalyandruson.com/images/p9_kitchen_travertine_wall-1600.webp</image:loc></image:image>
     <image:image><image:loc>https://natalyandruson.com/images/p9_kitchen_corridor-1600.webp</image:loc></image:image>
@@ -114,7 +208,15 @@
     <image:image><image:loc>https://natalyandruson.com/images/p9_living_detail-1600.webp</image:loc></image:image>
     <image:image><image:loc>https://natalyandruson.com/images/p9_dining_round_tall-1600.webp</image:loc></image:image>
   </url>
-  <url><loc>https://natalyandruson.com/projects/the-graphite-apartment</loc><lastmod>2026-10-15</lastmod>
+  <url><loc>https://natalyandruson.com/he/projects/the-travertine-apartment</loc><lastmod>2026-11-16</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://natalyandruson.com/projects/the-travertine-apartment"/>
+    <xhtml:link rel="alternate" hreflang="he" href="https://natalyandruson.com/he/projects/the-travertine-apartment"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://natalyandruson.com/projects/the-travertine-apartment"/>
+  </url>
+  <url><loc>https://natalyandruson.com/projects/the-graphite-apartment</loc><lastmod>2026-11-16</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://natalyandruson.com/projects/the-graphite-apartment"/>
+    <xhtml:link rel="alternate" hreflang="he" href="https://natalyandruson.com/he/projects/the-graphite-apartment"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://natalyandruson.com/projects/the-graphite-apartment"/>
     <image:image><image:loc>https://natalyandruson.com/images/p5_kitchen_wide_hero-1600.webp</image:loc></image:image>
     <image:image><image:loc>https://natalyandruson.com/images/p5_entrance_shelving_detail-1600.webp</image:loc></image:image>
     <image:image><image:loc>https://natalyandruson.com/images/p5_kitchen_marble_island_portrait-1600.webp</image:loc></image:image>
@@ -125,5 +227,19 @@
     <image:image><image:loc>https://natalyandruson.com/images/p5_bathroom_vanity_pendant-1600.webp</image:loc></image:image>
     <image:image><image:loc>https://natalyandruson.com/images/p5_bathroom_tub_toilet-1600.webp</image:loc></image:image>
   </url>
-  <url><loc>https://natalyandruson.com/legal</loc><lastmod>2026-10-15</lastmod></url>
+  <url><loc>https://natalyandruson.com/he/projects/the-graphite-apartment</loc><lastmod>2026-11-16</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://natalyandruson.com/projects/the-graphite-apartment"/>
+    <xhtml:link rel="alternate" hreflang="he" href="https://natalyandruson.com/he/projects/the-graphite-apartment"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://natalyandruson.com/projects/the-graphite-apartment"/>
+  </url>
+  <url><loc>https://natalyandruson.com/legal</loc><lastmod>2026-11-16</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://natalyandruson.com/legal"/>
+    <xhtml:link rel="alternate" hreflang="he" href="https://natalyandruson.com/he/legal"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://natalyandruson.com/legal"/>
+  </url>
+  <url><loc>https://natalyandruson.com/he/legal</loc><lastmod>2026-11-16</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://natalyandruson.com/legal"/>
+    <xhtml:link rel="alternate" hreflang="he" href="https://natalyandruson.com/he/legal"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://natalyandruson.com/legal"/>
+  </url>
 </urlset>

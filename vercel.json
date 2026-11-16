@@ -32,6 +32,21 @@
       "source": "/index",
       "destination": "/",
       "permanent": true
+    },
+    {
+      "source": "/he/projects",
+      "destination": "/he/projects/the-linear-apartment",
+      "permanent": false
+    },
+    {
+      "source": "/he/index",
+      "destination": "/he",
+      "permanent": true
+    },
+    {
+      "source": "/he/studio",
+      "destination": "/he/about",
+      "permanent": true
     }
   ],
   "headers": [
