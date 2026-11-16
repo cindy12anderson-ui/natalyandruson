@@ -11,7 +11,6 @@ GitHub repo `cindy12anderson-ui/natalyandruson`; Vercel deploys automatically on
 | `/about` (old `/studio` redirects here) | `about.html` |
 | `/contact` | `contact.html` |
 | `/legal` (+ `#legal-privacy`, `#legal-terms`, `#legal-accessibility`) | `legal.html` |
-| `/he`, `/he/about`, `/he/contact`, `/he/legal`, `/he/projects/<project>` (Hebrew, RTL) | `he/...` (same names) |
 | custom 404 | `404.html` |
 
 `/projects` redirects to the first project. `vercel.json` sets `cleanUrls` (no `.html` in
@@ -41,7 +40,7 @@ Old links with `#/` (for example `/#/projects/bronze`) are forwarded by `app-ini
   Designer and Architectural Practical Engineer" - never "architect"), each project
   (CreativeWork with city) and breadcrumbs.
 - Descriptive alt text on every project photo.
-- `sitemap.xml` (14 English + 14 Hebrew pages with hreflang alternates, project images) and `robots.txt` (search engines and AI
+- `sitemap.xml` (14 pages + project images) and `robots.txt` (search engines and AI
   assistants allowed).
 - Google Search Console: Domain property verified by DNS TXT in Vercel; sitemap submitted.
 
@@ -71,29 +70,8 @@ Old links with `#/` (for example `/#/projects/bronze`) are forwarded by `app-ini
 - The Sage House: the two children's room photos now have distinct descriptions.
 - Re-checked with axe-core (WCAG 2.1 AA + best practices), desktop and mobile: 0 violations.
 
-## Hebrew version and title correction (November 2026)
-- Professional title corrected everywhere to match the registration certificate
-  (Register of Certified Practical Engineers and Technicians, registered 20 April 2017):
-  EN "Practical Engineer in Architecture and Interior Design" / HE "הנדסאית אדריכלות ועיצוב פנים".
-  The separate "Interior Designer" title was removed (interior design is part of the registered field).
-- Full Hebrew version under `/he` (English stays the default at `/`). Every page has a language
-  switch in the nav, `hreflang` alternates (en, he, x-default) and `og:locale`.
-- Hebrew text uses Heebo (body) and Frank Ruhl Libre (display), self-hosted in `fonts/` and mapped
-  by `unicode-range` onto the Inter and Cormorant Garamond families, so the CSS is unchanged.
-- Project names and the logo stay in English on the Hebrew pages; the name in headings is "נטלי אנדרוסון".
-- `app.js` reads `<html lang>`: Hebrew toasts and labels, mirrored lightbox keys and swipe in RTL.
-- About page: the Approach section is kept, now left-aligned in the same text column as About and
-  Philosophy. Spaced-hyphen constructions removed from visible copy.
-- The "15+ years of experience" line was removed from the About page and meta description in both
-  languages (cleaner, more understated, and no claim that needs proof).
-- Final QA (16 Nov 2026): 28 pages x 5 widths (1440/768/390/360/320) under the production CSP:
-  0 console or CSP errors, 0 broken images or links, 0 horizontal overflow, axe-core WCAG 2.1 AA
-  0 violations; mobile interaction tests (menu, accessibility panel, lightbox, language switch,
-  skip link) pass in both languages; Lighthouse mobile 95-100 performance, 100 best practices and SEO.
-- The Hebrew pages are generated from the English pages (keep both in sync when copy changes).
-
 ## Still to review (outside the code)
-1. Lawyer and certified service-accessibility consultant review of the Legal page (English and Hebrew).
+1. Lawyer and certified service-accessibility consultant review of the Legal page.
    Confirm the registration line (Practical Engineers and Technicians Law, 5773-2012).
 2. Written client consent for published homes; permission from Munters for its logo;
    licences for photos or visualisations made by third parties.

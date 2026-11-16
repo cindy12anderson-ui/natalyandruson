@@ -1,12 +1,6 @@
 (function () {
   'use strict';
 
-  var HE = document.documentElement.lang === 'he';
-  var RTL = document.documentElement.dir === 'rtl';
-  var L = HE
-    ? { play: 'הפעלה', pause: 'השהיה', openMenu: 'פתיחת תפריט', closeMenu: 'סגירת תפריט', on: 'מופעל', off: 'כבוי', copied: 'תוכנת הדוא״ל נפתחת. הכתובת הועתקה: ', email: 'ניתן לפנות לסטודיו בכתובת ' }
-    : { play: 'Play', pause: 'Pause', openMenu: 'Open menu', closeMenu: 'Close menu', on: 'On', off: 'Off', copied: 'Opening your email app. Address copied: ', email: 'Email the studio at ' };
-
   var reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   var $ = function (s, r) { return (r || document).querySelector(s); };
   var $$ = function (s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
@@ -28,7 +22,7 @@
     var hero = $('.hero');
     var paused = hero.classList.toggle('paused');
     btn.setAttribute('aria-pressed', String(paused));
-    btn.querySelector('span').textContent = paused ? L.play : L.pause;
+    btn.querySelector('span').textContent = paused ? 'Play' : 'Pause';
     btn.querySelector('svg').innerHTML = paused
       ? '<path d="M3 1.5v9l7.5-4.5z"/>'
       : '<rect x="2" y="1.5" width="2.4" height="9"/><rect x="7.6" y="1.5" width="2.4" height="9"/>';
@@ -44,7 +38,7 @@
   function toggleMobileMenu() {
     var open = $('#mobile-menu').classList.toggle('open');
     $('#hamburger-toggle').setAttribute('aria-expanded', String(open));
-    $('#hamburger-toggle').setAttribute('aria-label', open ? L.closeMenu : L.openMenu);
+    $('#hamburger-toggle').setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
     $('#a11y-panel').classList.remove('open');
   }
   function toggleA11y() {
@@ -68,7 +62,7 @@
   function toggleContrast() {
     var on = document.documentElement.classList.toggle('high-contrast');
     var btn = $('#contrast-btn');
-    btn.textContent = on ? L.on : L.off;
+    btn.textContent = on ? 'On' : 'Off';
     btn.setAttribute('aria-pressed', String(on));
   }
 
@@ -128,7 +122,7 @@
     lb.addEventListener('touchend', function (e) {
       if (x0 === null) return;
       var dx = e.changedTouches[0].clientX - x0;
-      if (Math.abs(dx) > 50) lbNav((dx < 0) !== RTL ? 1 : -1);
+      if (Math.abs(dx) > 50) lbNav(dx < 0 ? 1 : -1);
       x0 = null;
     }, { passive: true });
   })();
@@ -136,8 +130,8 @@
   document.addEventListener('keydown', function (e) {
     if (lb.classList.contains('open')) {
       if (e.key === 'Escape') { closeLightbox(); return; }
-      if (e.key === 'ArrowLeft') lbNav(RTL ? 1 : -1);
-      if (e.key === 'ArrowRight') lbNav(RTL ? -1 : 1);
+      if (e.key === 'ArrowLeft') lbNav(-1);
+      if (e.key === 'ArrowRight') lbNav(1);
       if (e.key === 'Tab') {
         var f = $$('button', lb);
         var first = f[0], last = f[f.length - 1];
@@ -166,10 +160,10 @@
     closeMenus();
     if (navigator.clipboard && window.isSecureContext) {
       navigator.clipboard.writeText(EMAIL).then(function () {
-        showToast(L.copied + EMAIL);
-      }, function () { showToast(L.email + EMAIL); });
+        showToast('Opening your email app. Address copied: ' + EMAIL);
+      }, function () { showToast('Email the studio at ' + EMAIL); });
     } else {
-      showToast(L.email + EMAIL);
+      showToast('Email the studio at ' + EMAIL);
     }
   }
 
