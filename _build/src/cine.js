@@ -10,21 +10,21 @@
 import {
   WebGLRenderer, Scene, PerspectiveCamera, Color, Fog, Vector3, Spherical, Group,
   BoxGeometry, CylinderGeometry, IcosahedronGeometry, PlaneGeometry, EdgesGeometry,
-  Mesh, LineSegments, InstancedMesh, Object3D, MeshStandardMaterial, MeshPhysicalMaterial,
-  LineBasicMaterial, HemisphereLight, DirectionalLight, GridHelper, PMREMGenerator,
-  PCFSoftShadowMap, NeutralToneMapping, SRGBColorSpace
+  Mesh, LineSegments, InstancedMesh, Object3D, MeshStandardMaterial,
+  LineBasicMaterial, HemisphereLight, DirectionalLight, GridHelper, BufferGeometry, Float32BufferAttribute,
+  PCFSoftShadowMap, PCFShadowMap, NeutralToneMapping, SRGBColorSpace
 } from 'three';
-import { RoomEnvironment } from 'three/examples/jsm/environments/RoomEnvironment.js';
 
-(function () {
+function boot() {
   const de = document.documentElement;
   const root = document.getElementById('cine');
   if (!root || !de.classList.contains('cine-ok')) return;
 
   const canvas = document.getElementById('cine-canvas');
+  const stage = canvas.parentElement;
   let renderer;
   try {
-    renderer = new WebGLRenderer({ canvas, antialias: true, powerPreference: 'high-performance' });
+    renderer = new WebGLRenderer({ canvas, antialias: true, alpha: true, powerPreference: 'high-performance' });
   } catch (e) {
     de.classList.remove('cine-ok');
     return;
@@ -39,32 +39,37 @@ import { RoomEnvironment } from 'three/examples/jsm/environments/RoomEnvironment
   const band = (p, a, b, c, d) => Math.min(seg(p, a, b), 1 - seg(p, c, d)); // fade in a->b, out c->d
 
   const isMobile = window.matchMedia('(max-width: 860px)').matches;
-  const finePointer = window.matchMedia('(pointer: fine)').matches;
 
   /* ---------------- renderer / scene ---------------- */
-  renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, isMobile ? 1.6 : 1.75));
+  const DPR_MAX = Math.min(window.devicePixelRatio || 1, isMobile ? 1.5 : 1.75);
+  let dpr = DPR_MAX;
+  renderer.setPixelRatio(dpr);
   renderer.outputColorSpace = SRGBColorSpace;
   renderer.toneMapping = NeutralToneMapping;
   renderer.toneMappingExposure = 1.0;
   renderer.shadowMap.enabled = true;
-  renderer.shadowMap.type = PCFSoftShadowMap;
+  renderer.shadowMap.type = isMobile ? PCFShadowMap : PCFSoftShadowMap;
 
   const scene = new Scene();
-  const BG_HERO = new Color('#ECE8E1');
-  const BG_PAPER = new Color('#F7F4EF');
-  const BG_SKY = new Color('#D9E2E6');
-  const bg = BG_HERO.clone();
-  scene.background = bg;
-  scene.fog = new Fog(bg, 55, 120);
+  // the sky is a CSS gradient behind a transparent canvas; the fog fades the ground into its horizon colour
+  renderer.setClearColor(0x000000, 0);
+  const SKY = {
+    hero: [new Color('#E7E2DA'), new Color('#F1E7D8')],
+    paper: [new Color('#F7F4EF'), new Color('#F7F4EF')],
+    real: [new Color('#C6D5DC'), new Color('#ECD9BC')]
+  };
+  const skyTop = new Color(), skyHor = new Color();
+  scene.fog = new Fog(skyHor.clone(), 55, 120);
+  let skyCss = '';
+  const hzn = new Vector3();
 
-  const pmrem = new PMREMGenerator(renderer);
-  scene.environment = pmrem.fromScene(new RoomEnvironment(), 0.04).texture;
-  scene.environmentIntensity = 0.32;
 
   const camera = new PerspectiveCamera(30, 1, 0.5, 400);
 
   /* ---------------- lights ---------------- */
   const hemi = new HemisphereLight('#fbf8f2', '#cdc4b6', 1.0);
+  const HEMI_SKY = [new Color('#fbf8f2'), new Color('#F3E6D3')], HEMI_GND = [new Color('#cdc4b6'), new Color('#B9A58A')];
+  const SUN_C = [new Color('#ffe8cc'), new Color('#FFD3A0')];
   scene.add(hemi);
   const sun = new DirectionalLight('#fff0da', 3.2);
   sun.castShadow = true;
@@ -92,23 +97,23 @@ import { RoomEnvironment } from 'three/examples/jsm/environments/RoomEnvironment
   const mWhite = mat('#F7F5F1', '#F4F2EE');
   const mSlab = mat('#F2EFEA', '#EEEBE6');
   const mTerrace = mat('#ECE8E1', '#E2DBCF', { r: 0.85 });
-  const mSite = mat('#E8E4DC', '#CFCDB8');
-  const mWall = mat('#E9E5DE', '#BDB6AB');
-  const mFin = mat('#F5F3EF', '#D6C3A2', { r: 0.7 });
+  const mSite = mat('#E8E4DC', '#D8CDB8');
+  const mWall = mat('#E9E5DE', '#CDBFAA');
+  const mFin = mat('#F5F3EF', '#B88A5A', { r: 0.7 });
   const mTrunk = mat('#E6E1D8', '#8A7B67');
-  const mLeaf = mat('#F1EEE8', '#8E9775', { r: 1 });
+  const mLeaf = mat('#F1EEE8', '#7E8A5E', { r: 1 });
   const mCoping = mat('#F3F0EA', '#ECE7DE');
-  const mWater = mat('#E6E1D8', '#6FA4B0', { r: 0.15 });
+  const mWater = mat('#E6E1D8', '#5FA3AE', { r: 0.15 });
   const mFrame = mat('#E6E1D8', '#3A3733', { r: 0.5 });
 
-  const glass = new MeshPhysicalMaterial({
+  const glass = new MeshStandardMaterial({
     color: '#ffffff', roughness: 0.06, metalness: 0, transparent: true, opacity: 0.55,
-    envMapIntensity: 1.4, depthWrite: false
+    depthWrite: false
   });
   const GLASS_MAQ = new Color('#FBFAF7');
   const GLASS_REAL = new Color('#7F959B');
 
-  const lineMat = new LineBasicMaterial({ color: '#5E554B', transparent: true, opacity: 0, depthWrite: false });
+  const lineMat = new LineBasicMaterial({ color: '#4A433B', transparent: true, opacity: 0, depthWrite: false });
   const accentLineMat = new LineBasicMaterial({ color: '#9C7C40', transparent: true, opacity: 0, depthWrite: false });
 
   /* ---------------- model ---------------- */
@@ -187,14 +192,21 @@ import { RoomEnvironment } from 'three/examples/jsm/environments/RoomEnvironment
   fins.receiveShadow = true;
   L_UP.add(fins);
   const finX = (i) => -5.55 + i * 0.4;
-  const finLines = new Group();
-  L_UP.add(finLines);
-  const finEdges = new EdgesGeometry(finGeo);
+  // all louvre outlines merged into one draw call
+  const finEdgePos = new EdgesGeometry(finGeo).attributes.position.array;
+  const merged = new Float32Array(finEdgePos.length * FIN_N);
   for (let i = 0; i < FIN_N; i++) {
-    const l = new LineSegments(finEdges, lineMat);
-    l.position.set(finX(i), 0.35 + 1.6, 4.76);
-    finLines.add(l);
+    for (let j = 0; j < finEdgePos.length; j += 3) {
+      const o = i * finEdgePos.length + j;
+      merged[o] = finEdgePos[j] + finX(i);
+      merged[o + 1] = finEdgePos[j + 1] + 0.35 + 1.6;
+      merged[o + 2] = finEdgePos[j + 2] + 4.76;
+    }
   }
+  const finLineGeo = new BufferGeometry();
+  finLineGeo.setAttribute('position', new Float32BufferAttribute(merged, 3));
+  const finLines = new LineSegments(finLineGeo, lineMat);
+  L_UP.add(finLines);
   const dummy = new Object3D();
   function setFins(explode) {
     for (let i = 0; i < FIN_N; i++) {
@@ -272,7 +284,7 @@ import { RoomEnvironment } from 'three/examples/jsm/environments/RoomEnvironment
   const cue = root.querySelector('.cine-cue');
   const shade = root.querySelector('.cine-shade');
   const wipeEdge = root.querySelector('.cine-wipe');
-  const capRanges = [[0.09, 0.12, 0.23, 0.26], [0.26, 0.29, 0.41, 0.44], [0.44, 0.47, 0.61, 0.64], [0.64, 0.67, 0.78, 0.81], [0.82, 0.85, 0.89, 0.915], [0.92, 0.95, 1.1, 1.2]];
+  const capRanges = [[0.09, 0.12, 0.23, 0.26], [0.26, 0.29, 0.41, 0.44], [0.44, 0.47, 0.61, 0.64], [0.64, 0.67, 0.795, 0.825], [0.83, 0.855, 0.89, 0.915], [0.92, 0.95, 1.1, 1.2]];
   const labelAnchors = [
     { g: L_ROOF, v: new Vector3(11.5, 0.42, 5.0) },
     { g: L_UP, v: new Vector3(11.5, 1.9, 5.0) },
@@ -305,12 +317,16 @@ import { RoomEnvironment } from 'three/examples/jsm/environments/RoomEnvironment
     target = span > 0 ? clamp(-r.top / span) : 0;
   }
   function resize() {
-    const stage = canvas.parentElement;
-    w = stage.clientWidth; h = stage.clientHeight;
+    const nw = stage.clientWidth, nh = stage.clientHeight;
+    // mobile toolbars resize the viewport while scrolling; the stage is 100lvh, so skip no-op resizes
+    if (nw === w && nh === h) return;
+    w = nw; h = nh;
     renderer.setSize(w, h, false);
     camera.aspect = w / h;
     // keep the model comfortably framed on tall (phone) screens
     camera.fov = camera.aspect < 0.8 ? 46 : camera.aspect < 1.2 ? 38 : 30;
+    // on wide screens, frame the building slightly right of centre so it clears the caption column
+    if (camera.aspect > 1.2) camera.setViewOffset(w, h, -w * 0.065, 0, w, h); else camera.clearViewOffset();
     camera.updateProjectionMatrix();
     lastProg = -1;
   }
@@ -366,35 +382,53 @@ import { RoomEnvironment } from 'three/examples/jsm/environments/RoomEnvironment
     glass.color.copy(GLASS_MAQ).lerp(GLASS_REAL, real);
     glass.opacity = lerp(lerp(0.5, 0.42, real), 0.08, paper);
     glass.roughness = lerp(0.08, 0.02, real);
-    lineMat.opacity = lines * 0.85;
+    lineMat.opacity = lines;
     accentLineMat.opacity = lines;
     finLines.visible = lines > 0.01;
     grid.material.opacity = paper * 0.9;
 
     // --- background / light ---
-    bg.copy(BG_HERO).lerp(BG_PAPER, paper).lerp(BG_SKY, real * (1 - paper));
-    scene.fog.color.copy(bg);
+    const sk = real * (1 - paper);
+    skyTop.copy(SKY.hero[0]).lerp(SKY.paper[0], paper).lerp(SKY.real[0], sk);
+    skyHor.copy(SKY.hero[1]).lerp(SKY.paper[1], paper).lerp(SKY.real[1], sk);
+    scene.fog.color.copy(skyHor);
+    hemi.color.copy(HEMI_SKY[0]).lerp(HEMI_SKY[1], real);
+    hemi.groundColor.copy(HEMI_GND[0]).lerp(HEMI_GND[1], real);
+    renderer.toneMappingExposure = 1 + 0.08 * real;
 
-    const az = lerp(-0.55, -0.95, real) + smx * 0.45;
-    const elev = clamp(lerp(0.12, 0.45, ent) + paper * 0.7 - real * 0.08 + smy * 0.05, 0.1, 1.35);
+    // golden hour: the sun drops and swings slowly while the materials appear
+    const az = lerp(-0.55, -0.95, real) + seg(p, 0.64, 0.84) * 0.35 + smx * 0.45;
+    const elev = clamp(lerp(0.12, 0.45, ent) + paper * 0.7 - real * 0.15 + smy * 0.05, 0.1, 1.35);
     sun.position.set(
       1.5 + Math.cos(elev) * Math.sin(az) * 60,
       Math.sin(elev) * 60,
       Math.cos(elev) * Math.cos(az) * 60
     );
-    sun.intensity = lerp(lerp(2.7, 3.0, real), 0.7, paper) * lerp(0.35, 1, ent);
-    sun.color.set(real > 0 ? '#ffe2bc' : '#ffe8cc');
+    sun.intensity = lerp(lerp(2.7, 3.4, real), 0.7, paper) * lerp(0.35, 1, ent);
+    sun.color.copy(SUN_C[0]).lerp(SUN_C[1], real);
     hemi.intensity = lerp(1.2, 1.9, paper);
 
     // --- camera ---
     cameraAt(p, cam);
     const dolly = lerp(1.45, 1, ent);
-    const drift = finePointer ? 0 : Math.sin(now / 5200) * 0.05;
     const fit = camera.aspect < 0.8 ? 1.32 : camera.aspect < 1.2 ? 1.12 : 1;
-    sph.set(cam.r * dolly * fit, clamp(cam.ph - smy * 0.05 * (1 - paper), 0.05, 1.53), cam.th + smx * 0.12 * (1 - paper) + drift + (1 - ent) * 0.35);
+    // fog keeps its distance from the camera so phones and the entrance dolly stay crisp
+    scene.fog.near = 55 * fit * dolly;
+    scene.fog.far = 120 * fit * dolly;
+    sph.set(cam.r * dolly * fit, clamp(cam.ph - smy * 0.05 * (1 - paper), 0.05, 1.53), cam.th + smx * 0.12 * (1 - paper) + (1 - ent) * 0.35);
     camera.position.setFromSpherical(sph).add(cam.t);
     camera.lookAt(cam.t);
     camera.updateMatrixWorld();
+
+    // sky: align the gradient's horizon colour with the camera's true horizon so the fogged ground meets it seamlessly
+    camera.getWorldDirection(hzn);
+    hzn.y = 0;
+    if (hzn.lengthSq() < 1e-6) hzn.set(0, 0, -1);
+    hzn.normalize().multiplyScalar(300).add(camera.position);
+    hzn.project(camera);
+    const hy = Math.round(clamp((-hzn.y * 0.5 + 0.5) * 100, -60, 160) * 2) / 2;
+    const css = 'linear-gradient(180deg,#' + skyTop.getHexString() + ' ' + (hy - 70) + '%,#' + skyHor.getHexString() + ' ' + hy + '%,#' + skyHor.getHexString() + ' 100%)';
+    if (css !== skyCss) { canvas.style.background = css; skyCss = css; }
 
     // --- DOM overlays ---
     if (heroMark) setO(heroMark, 1 - seg(p, 0.015, 0.07));
@@ -450,20 +484,40 @@ import { RoomEnvironment } from 'three/examples/jsm/environments/RoomEnvironment
     const dt = Math.min(0.05, (now - lastT) / 1000);
     lastT = now;
     measure();
-    const k = 1 - Math.exp(-dt * 5.5);
+    const k = 1 - Math.exp(-dt * 8);
     prog += (target - prog) * k;
     if (Math.abs(target - prog) < 0.00005) prog = target;
     smx += (mx - smx) * (1 - Math.exp(-dt * 2.6));
     smy += (my - smy) * (1 - Math.exp(-dt * 2.6));
     const entering = (now - t0) / 1000 < ENTRANCE + 0.2;
     const moving = Math.abs(mx - smx) > 0.0005 || Math.abs(my - smy) > 0.0005;
-    const changed = prog !== lastProg || entering || moving || !finePointer;
+    const changed = prog !== lastProg || entering || moving;
     if (changed && visible) {
+      const tA = performance.now();
       apply(prog, now);
+      const tB = performance.now();
       renderer.render(scene, camera);
+      if (stats) { stats.apply += tB - tA; stats.render += performance.now() - tB; stats.n++; stats.calls = renderer.info.render.calls; }
       lastProg = prog;
+      adapt(now);
     }
     if (running) raf = requestAnimationFrame(frame);
+  }
+  // adaptive quality: if frames run slow while the story is moving, lower the resolution a step
+  let slowN = 0, fastN = 0, lastAdapt = 0, lastFrameAt = 0;
+  function adapt(now) {
+    const ft = lastFrameAt ? now - lastFrameAt : 16;
+    lastFrameAt = now;
+    if (ft > 200) return; // ignore pauses between scroll bursts
+    if (ft > 24) { slowN++; fastN = 0; } else if (ft < 14) { fastN++; slowN = Math.max(0, slowN - 1); }
+    if (now - lastAdapt < 1200) return;
+    if (slowN > 20 && dpr > 1) {
+      dpr = Math.max(1, dpr - 0.25); renderer.setPixelRatio(dpr); renderer.setSize(w, h, false);
+      slowN = 0; lastAdapt = now;
+    } else if (fastN > 120 && dpr < DPR_MAX) {
+      dpr = Math.min(DPR_MAX, dpr + 0.25); renderer.setPixelRatio(dpr); renderer.setSize(w, h, false);
+      fastN = 0; lastAdapt = now;
+    }
   }
   function start() { if (!running) { running = true; lastT = performance.now(); raf = requestAnimationFrame(frame); } }
   function stop() { running = false; if (raf) cancelAnimationFrame(raf); raf = 0; }
@@ -496,15 +550,22 @@ import { RoomEnvironment } from 'three/examples/jsm/environments/RoomEnvironment
   /* ---------------- entrance curtain ---------------- */
   const curtain = document.querySelector('.cine-curtain');
   if (curtain) {
-    setTimeout(() => curtain.classList.add('is-open'), 1150);
-    setTimeout(() => curtain.remove(), 2700);
+    setTimeout(() => curtain.remove(), 2100);
   }
 
+  const stats = /cine-debug/.test(location.search) ? (window.__cineStats = { apply: 0, render: 0, n: 0, calls: 0 }) : null;
   if (/cine-debug/.test(location.search)) window.__cineJump = (v) => { target = prog = v; lastProg = -1; };
 
   resize();
   measure();
   prog = target;
   de.classList.add('cine-live');
-  start();
-})();
+  // compile shaders off the critical path where the browser supports it, then start
+  const go = () => { apply(prog, performance.now()); start(); };
+  if (renderer.compileAsync) renderer.compileAsync(scene, camera).then(go, go); else go();
+}
+
+// let the page paint first, then build the 3D scene
+if (document.documentElement.classList.contains('cine-ok')) {
+  requestAnimationFrame(() => setTimeout(boot, 0));
+}

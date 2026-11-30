@@ -104,6 +104,22 @@ Additive layer on top of the existing site - no content removed.
   `_build/src` with `npm run build` - edit the sources there, not the bundles.
 - Everything is self-hosted, so the existing CSP (`script-src 'self'`) is unchanged.
 
+## Refinement round (December 2026)
+- **Performance:** the 3D renders only when something changes (no idle rendering on
+  phones), ignores the toolbar resizes mobile browsers fire while scrolling, lowers its
+  resolution automatically on slow devices, starts after first paint, compiles shaders
+  in parallel; the slideshow behind it is paused until the story reaches it. Measured JS
+  cost per frame about 5 ms with a 4x CPU slowdown.
+- **Design (from an expert review):** golden-hour light and real material colours (teak
+  louvres, olive trees, limestone, warm sky) in the Materials stage; sky gradient locked
+  to the camera horizon (no seam); fog fixed on phones; caption scrim on desktop; larger,
+  warmer closing band on every page; full-screen editorial mobile menu with contact
+  details (page scroll locked while open); one-line project scroller on phones; larger
+  "Selected Works" heading and varied tile heights on phones; lighter accessibility
+  button; contact form errors under each field (aria-invalid + aria-describedby);
+  lightbox blur and "02 / 10" counter.
+- Build tooling updated (esbuild 0.25, `npm audit`: 0 vulnerabilities).
+
 ## Structure
 ```
 index.html, about.html, contact.html, legal.html, 404.html, projects/*.html

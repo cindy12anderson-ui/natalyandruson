@@ -19,6 +19,13 @@ gsap.registerPlugin(ScrollTrigger);
   /* ---------------- Contact composer (works with or without motion) ---------------- */
   initComposer();
 
+  /* ---------------- Project index: centre the active project in the mobile scroller ---------------- */
+  const activeTab = document.querySelector('.proj-tab.active');
+  if (activeTab) {
+    const bar = activeTab.parentElement;
+    if (bar.scrollWidth > bar.clientWidth) bar.scrollLeft = activeTab.offsetLeft - (bar.clientWidth - activeTab.offsetWidth) / 2;
+  }
+
   if (reduce) return;
   de.classList.add('motion');
 
@@ -181,10 +188,7 @@ gsap.registerPlugin(ScrollTrigger);
     });
   }
   // active project tab glides into view on small screens
-  const activeTab = document.querySelector('.proj-tab.active');
-  if (activeTab && activeTab.parentElement.scrollWidth > activeTab.parentElement.clientWidth) {
-    activeTab.scrollIntoView({ block: 'nearest', inline: 'center' });
-  }
+
 
   /* ---------------- Contact: luxury ending sequence ---------------- */
   const cm = document.querySelector('.contact-media');
@@ -212,17 +216,25 @@ gsap.registerPlugin(ScrollTrigger);
     wrap.hidden = false;
     const done = wrap.querySelector('.composer-done');
     const again = wrap.querySelector('.composer-again');
-    const err = form.querySelector('.composer-error');
+    const setErr = (field, msg) => {
+      const out = document.getElementById(field.id + '-err');
+      field.setAttribute('aria-invalid', msg ? 'true' : 'false');
+      field.closest('.field').classList.toggle('is-invalid', !!msg);
+      if (out) out.textContent = msg;
+    };
+    ['name', 'message'].forEach((n) => form.elements[n].addEventListener('input', (ev) => {
+      if (ev.target.value.trim()) setErr(ev.target, '');
+    }));
     form.addEventListener('submit', (e) => {
       e.preventDefault();
       const name = form.elements.name.value.trim();
       const msg = form.elements.message.value.trim();
+      setErr(form.elements.name, name ? '' : 'Please add your name.');
+      setErr(form.elements.message, msg ? '' : 'Please add a few words about the project.');
       if (!name || !msg) {
-        err.textContent = !name ? 'Please add your name.' : 'Please add a few words about the project.';
         (!name ? form.elements.name : form.elements.message).focus();
         return;
       }
-      err.textContent = '';
       const type = form.elements.type.value;
       const loc = form.elements.location.value.trim();
       const subject = 'New Project Enquiry' + (type ? ' - ' + type : '');

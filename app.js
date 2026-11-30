@@ -31,12 +31,14 @@
   /* ---------- Menus ---------- */
   function closeMenus() {
     $('#mobile-menu').classList.remove('open');
+    document.documentElement.classList.remove('menu-open');
     $('#hamburger-toggle').setAttribute('aria-expanded', 'false');
     $('#a11y-panel').classList.remove('open');
     $('#a11y-toggle').setAttribute('aria-expanded', 'false');
   }
   function toggleMobileMenu() {
     var open = $('#mobile-menu').classList.toggle('open');
+    document.documentElement.classList.toggle('menu-open', open);
     $('#hamburger-toggle').setAttribute('aria-expanded', String(open));
     $('#hamburger-toggle').setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
     $('#a11y-panel').classList.remove('open');
@@ -45,6 +47,7 @@
     var open = $('#a11y-panel').classList.toggle('open');
     $('#a11y-toggle').setAttribute('aria-expanded', String(open));
     $('#mobile-menu').classList.remove('open');
+    document.documentElement.classList.remove('menu-open');
     if (open) { var first = $('#a11y-panel button[data-action="font"]'); if (first) first.focus(); }
     else { $('#a11y-toggle').focus(); }
   }
@@ -114,7 +117,8 @@
     imgEl.src = item.src;
     imgEl.alt = item.alt;
     imgEl.classList.add('lb-anim');
-    $('#lb-counter').textContent = (lbIndex + 1) + ' / ' + lbGallery.length;
+    var pad = function (n) { return n < 10 ? '0' + n : String(n); };
+    $('#lb-counter').textContent = pad(lbIndex + 1) + ' / ' + pad(lbGallery.length);
   }
   lb.addEventListener('click', function (e) { if (e.target === lb) closeLightbox(); });
 
