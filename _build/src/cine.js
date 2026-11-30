@@ -99,12 +99,13 @@ function boot() {
   const mTerrace = mat('#ECE8E1', '#E2DBCF', { r: 0.85 });
   const mSite = mat('#E8E4DC', '#D8CDB8');
   const mWall = mat('#E9E5DE', '#CDBFAA');
-  const mFin = mat('#F5F3EF', '#B0916E', { r: 0.7 });
+  const mFin = mat('#F5F3EF', '#EAE5DD', { r: 0.7 });
   const mTrunk = mat('#E6E1D8', '#8A7B67');
   const mLeaf = mat('#F1EEE8', '#7E8A5E', { r: 1 });
   const mCoping = mat('#F3F0EA', '#ECE7DE');
   const mWater = mat('#E6E1D8', '#5FA3AE', { r: 0.15 });
   const mFrame = mat('#E6E1D8', '#3A3733', { r: 0.5 });
+  const mStep = mat('#E2DDD4', '#8E8A84', { r: 0.8 });
 
   const glass = new MeshStandardMaterial({
     color: '#ffffff', roughness: 0.06, metalness: 0, transparent: true, opacity: 0.55,
@@ -151,47 +152,63 @@ function boot() {
   grid.position.set(1.5, 0.02, 0.5);
   scene.add(grid);
 
-  // Terrace + pool
+  // Model after the studio's own drawings of The Courtyard Villa: a trapezoid upper "frame"
+  // (end walls lean outward), louvred street side, glazed garden side over a glass ground floor,
+  // pool in the garden, hedge along the boundary.
+  // Terrace, pool and entrance steps
   const L_TER = layer(0);
-  box(L_TER, 30, 0.35, 21, 1.5, 0, 1.0, mTerrace, { accent: true });
-  box(L_TER, 11.6, 0.06, 4.8, 6.2, 0.35, 7.3, mCoping, { cast: false });
-  const water = box(L_TER, 11, 0.06, 4.2, 6.2, 0.37, 7.3, mWater, { cast: false });
+  box(L_TER, 32, 0.35, 26, 1, 0, 2, mTerrace, { accent: true });
+  box(L_TER, 9.8, 0.06, 5.6, 5.6, 0.35, 8.2, mCoping, { cast: false });
+  const water = box(L_TER, 9.2, 0.06, 5.0, 5.6, 0.37, 8.2, mWater, { cast: false });
   water.material = mWater;
+  box(L_TER, 2.4, 0.14, 1.3, 3.0, 0.35, -5.4, mStep);
+  box(L_TER, 2.4, 0.14, 1.3, 3.5, 0.35, -6.9, mStep);
 
-  // Perimeter walls
+  // Boundary walls (street and left side)
   const L_WALL = layer(0);
-  box(L_WALL, 32, 1.8, 0.3, 1.5, 0.35, -9.4, mWall);
-  box(L_WALL, 0.3, 1.8, 20.5, -14.4, 0.35, 0.9, mWall);
+  box(L_WALL, 32, 1.6, 0.3, 1, 0.35, -10.85, mWall);
+  box(L_WALL, 0.3, 1.6, 25.7, -14.85, 0.35, 2.15, mWall);
 
-  // Ground level: solid volume + glazed pavilion
+  // Ground level: two solid masses on the street, glass pavilion on the garden
   const L_GRD = layer(0.35);
-  box(L_GRD, 6.5, 3.2, 8.2, -4.75, 0, -0.6, mWhite);
-  box(L_GRD, 7.6, 3.2, 0.3, 2.3, 0, -4.55, mWhite);
-  const gl1 = box(L_GRD, 7.6, 3.1, 7.6, 2.3, 0, -0.65, glass, { cast: false, edges: false });
+  box(L_GRD, 4.4, 3.2, 3.1, -2.8, 0, -2.05, mWhite);
+  box(L_GRD, 4.4, 3.2, 3.1, 3.8, 0, -2.05, mWhite);
+  const glE = box(L_GRD, 2.2, 3.1, 0.06, 0.5, 0, -2.9, glass, { cast: false, edges: false });
+  glE.renderOrder = 2;
+  const gl1 = box(L_GRD, 11, 3.1, 3.5, 0.5, 0, 1.25, glass, { cast: false, edges: false });
   gl1.renderOrder = 2;
-  for (let i = 0; i <= 5; i++) box(L_GRD, 0.07, 3.2, 0.09, -1.5 + i * 1.52, 0, 3.15, mFrame, { edges: false });
-  for (let i = 1; i <= 4; i++) box(L_GRD, 0.09, 3.2, 0.07, 6.12, 0, 3.15 - i * 1.52, mFrame, { edges: false });
+  for (let i = 0; i <= 8; i++) box(gl1, 0.06, 3.2, 0.08, -5.5 + i * (11 / 8), -1.6, 1.75, mFrame, { edges: false });
+  [-2.6, -1.2, 0.2].forEach((x) => {
+    const d = box(gl1, 0.05, 3.0, 1.25, x, -1.6, 2.25, mFrame, { edges: false, cast: false });
+    d.rotation.y = 0.75;
+  });
 
-  // Upper level: open-ended frame with louvred screen
+  // Upper level: the trapezoid frame
   const UP_Y = 0.35 + 3.2;
   const L_UP = layer(UP_Y);
-  box(L_UP, 20, 0.35, 10, 1.5, 0, 0, mSlab);
-  box(L_UP, 20, 3.2, 0.35, 1.5, 0.35, -4.83, mWhite);
-  box(L_UP, 0.35, 3.2, 9.3, -8.33, 0.35, 0, mWhite);
-  box(L_UP, 2.4, 3.2, 0.35, -6.95, 0.35, 4.83, mWhite);
-  const gl2 = box(L_UP, 18.6, 3.2, 0.06, 2.0, 0.35, 1.6, glass, { cast: false });
+  box(L_UP, 18, 0.35, 10, 0.5, 0, 0, mSlab);
+  const LEAN = Math.atan(1 / 3.6);
+  const endL = box(L_UP, 0.35, 3.3, 10, -8.92, 0.3, 0, mWhite);
+  endL.rotation.z = LEAN;
+  const endR = box(L_UP, 0.35, 3.3, 10, 9.92, 0.3, 0, mWhite);
+  endR.rotation.z = -LEAN;
+  const gl2 = box(L_UP, 17.6, 3.2, 0.06, 0.5, 0.35, 4.0, glass, { cast: false });
   gl2.renderOrder = 2;
-  const rail = box(L_UP, 0.06, 1.05, 6.6, 11.3, 0.35, 1.5, glass, { cast: false });
+  for (let i = 1; i < 8; i++) box(gl2, 0.06, 3.2, 0.08, -8.8 + i * 2.2, -1.6, 0, mFrame, { edges: false, cast: false });
+  const rail = box(L_UP, 17.8, 1.0, 0.05, 0.5, 0.35, 4.7, glass, { cast: false });
   rail.renderOrder = 2;
+  const gl3 = box(L_UP, 17.4, 3.2, 0.06, 0.5, 0.35, -3.7, glass, { cast: false, edges: false });
+  gl3.renderOrder = 2;
 
-  // Louvres (instanced) + their plan outlines
-  const FIN_N = 40;
-  const finGeo = new BoxGeometry(0.1, 3.2, 0.48);
+  // Louvres on the street side (instanced) + their plan outlines
+  const FIN_N = 52;
+  const FIN_Z = -4.5;
+  const finGeo = new BoxGeometry(0.07, 3.1, 0.42);
   const fins = new InstancedMesh(finGeo, mFin, FIN_N);
   fins.castShadow = true;
   fins.receiveShadow = true;
   L_UP.add(fins);
-  const finX = (i) => -5.55 + i * 0.4;
+  const finX = (i) => -7.15 + i * 0.3;
   // all louvre outlines merged into one draw call
   const finEdgePos = new EdgesGeometry(finGeo).attributes.position.array;
   const merged = new Float32Array(finEdgePos.length * FIN_N);
@@ -200,7 +217,7 @@ function boot() {
       const o = i * finEdgePos.length + j;
       merged[o] = finEdgePos[j] + finX(i);
       merged[o + 1] = finEdgePos[j + 1] + 0.35 + 1.6;
-      merged[o + 2] = finEdgePos[j + 2] + 4.76;
+      merged[o + 2] = finEdgePos[j + 2] + FIN_Z;
     }
   }
   const finLineGeo = new BufferGeometry();
@@ -211,7 +228,7 @@ function boot() {
   function setFins(explode) {
     for (let i = 0; i < FIN_N; i++) {
       const k = clamp(explode * 1.6 - (i / FIN_N) * 0.6);
-      dummy.position.set(finX(i), 0.35 + 1.6, 4.76 + ease(k) * 3.2);
+      dummy.position.set(finX(i), 0.35 + 1.6, FIN_Z - ease(k) * 3.2);
       dummy.updateMatrix();
       fins.setMatrixAt(i, dummy.matrix);
     }
@@ -219,46 +236,48 @@ function boot() {
   }
   setFins(0);
 
-  // Roof
-  const ROOF_Y = UP_Y + 0.35 + 3.2;
+  // Roof (the wide top edge of the trapezoid)
+  const ROOF_Y = UP_Y + 3.6 - 0.4;
   const L_ROOF = layer(ROOF_Y);
-  box(L_ROOF, 20, 0.42, 10, 1.5, 0, 0, mWhite, { accent: true });
+  box(L_ROOF, 20, 0.4, 10, 0.5, 0, 0, mWhite, { accent: true });
 
-  // Maquette trees
+  // Maquette planting: hedge along the right boundary, a few trees
   const L_TREE = layer(0);
   const trunkGeo = new CylinderGeometry(0.1, 0.14, 2.4, 8);
   const leafGeo = new IcosahedronGeometry(1.35, 4);
-  [[-11.5, -6.5, 1.1], [15.5, -5.5, 1.25], [-11, 8, 0.9], [-3.2, 9.5, 0.8], [16.5, 5.5, 1.0]].forEach(([x, z, s]) => {
+  const plant = (x, z, s, trunk) => {
     const t = new Mesh(trunkGeo, mTrunk);
-    t.position.set(x, 0.35 + 1.2 * s, z);
-    t.scale.setScalar(s);
+    t.position.set(x, 0.35 + 1.2 * s * trunk, z);
+    t.scale.set(s, s * trunk, s);
     t.castShadow = true;
     L_TREE.add(t);
     const c = new Mesh(leafGeo, mLeaf);
-    c.position.set(x, 0.35 + 2.9 * s, z);
-    c.scale.set(s, s * 0.92, s);
+    c.position.set(x, 0.35 + (2.4 * trunk + 0.9) * s, z);
+    c.scale.set(s, s * 0.9, s);
     c.castShadow = true;
     c.receiveShadow = true;
     L_TREE.add(c);
-  });
+  };
+  for (let z = -8; z <= 13.5; z += 1.55) plant(15.2, z, 0.42, 0.7);
+  [[13.2, 13.4, 1.2], [12.6, 9.8, 0.95], [-12.2, -7.5, 0.9]].forEach(([x, z, sc]) => plant(x, z, sc, 1));
 
   const layers = [L_TER, L_WALL, L_GRD, L_UP, L_ROOF, L_TREE];
 
   /* ---------------- camera path ---------------- */
   const TGT_A = new Vector3(1.5, 3.4, 0);
   const keys = [
-    { p: 0.00, t: [1.5, 5.6, 0.4], r: 58, th: 0.62, ph: 1.31 },
-    { p: 0.05, t: [1.5, 5.6, 0.4], r: 58, th: 0.62, ph: 1.31 },
-    { p: 0.19, t: [2.5, 0.0, 0.8], r: 74, th: 0.02, ph: 0.10 },  // plan
-    { p: 0.25, t: [2.5, 0.0, 0.8], r: 70, th: 0.10, ph: 0.13 },
-    { p: 0.41, t: [1.5, 3.2, 0.0], r: 44, th: -0.78, ph: 1.22 }, // structure
-    { p: 0.46, t: [1.5, 3.4, 0.0], r: 44, th: -0.70, ph: 1.20 },
-    { p: 0.56, t: [1.5, 6.0, 0.0], r: 54, th: 0.78, ph: 1.12 },  // layers
-    { p: 0.63, t: [1.5, 6.0, 0.0], r: 54, th: 0.90, ph: 1.14 },
-    { p: 0.73, t: [1.5, 3.6, 0.0], r: 40, th: 0.70, ph: 1.36 },  // materials
-    { p: 0.77, t: [1.5, 3.8, 0.0], r: 39, th: 0.74, ph: 1.40 },
-    { p: 0.87, t: [1.0, 4.4, 0.0], r: 31, th: 0.98, ph: 1.50 },  // eye level, towards the photo's view
-    { p: 1.00, t: [1.0, 4.4, 0.0], r: 30, th: 0.98, ph: 1.50 }
+    { p: 0.00, t: [2.2, 5.0, 3.0], r: 58, th: -0.2, ph: 1.21 },  // garden view, as in the studio's drawing
+    { p: 0.05, t: [2.2, 5.0, 3.0], r: 58, th: -0.2, ph: 1.21 },
+    { p: 0.19, t: [1.0, 0.0, 1.8], r: 74, th: 0.02, ph: 0.10 },  // plan
+    { p: 0.25, t: [1.0, 0.0, 1.8], r: 70, th: 0.10, ph: 0.13 },
+    { p: 0.41, t: [0.5, 3.2, 0.5], r: 46, th: -0.78, ph: 1.22 }, // structure
+    { p: 0.46, t: [0.5, 3.4, 0.5], r: 46, th: -0.70, ph: 1.20 },
+    { p: 0.56, t: [0.5, 6.0, 0.5], r: 56, th: 0.62, ph: 1.12 },  // layers
+    { p: 0.63, t: [0.5, 6.0, 0.5], r: 56, th: 0.76, ph: 1.14 },
+    { p: 0.73, t: [0.8, 3.8, 2.0], r: 44, th: 0.38, ph: 1.32 },  // materials, garden and pool
+    { p: 0.77, t: [0.8, 3.9, 2.0], r: 43, th: 0.48, ph: 1.37 },
+    { p: 0.87, t: [0.5, 4.6, 0.0], r: 30, th: 2.30, ph: 1.50 },  // orbit to the louvred street corner, eye level
+    { p: 1.00, t: [0.5, 4.6, 0.0], r: 29, th: 2.30, ph: 1.50 }
   ];
   const sph = new Spherical();
   const tgt = new Vector3();
@@ -286,10 +305,10 @@ function boot() {
   const wipeEdge = root.querySelector('.cine-wipe');
   const capRanges = [[0.09, 0.12, 0.23, 0.26], [0.26, 0.29, 0.41, 0.44], [0.44, 0.47, 0.61, 0.64], [0.64, 0.67, 0.795, 0.825], [0.83, 0.855, 0.9, 0.915], [0.92, 0.95, 1.1, 1.2]];
   const labelAnchors = [
-    { g: L_ROOF, v: new Vector3(11.5, 0.42, 5.0) },
-    { g: L_UP, v: new Vector3(11.5, 1.9, 5.0) },
-    { g: L_GRD, v: new Vector3(6.1, 1.6, 3.2) },
-    { g: L_TER, v: new Vector3(12.2, 0.4, 9.4) }
+    { g: L_ROOF, v: new Vector3(10.5, 0.4, 5.0) },
+    { g: L_UP, v: new Vector3(10.4, 1.9, 5.0) },
+    { g: L_GRD, v: new Vector3(6.0, 1.6, 3.0) },
+    { g: L_TER, v: new Vector3(10.5, 0.4, 10.9) }
   ];
 
   const setO = (el, v) => {
@@ -383,7 +402,9 @@ function boot() {
     });
     L_WALL.position.z = -ease(explode) * 2.5;
     setFins(ease(explode));
-    gl1.position.z = -0.65 + ease(explode) * 2.4;
+    gl1.position.z = 1.25 + ease(explode) * 2.6;
+    gl2.position.z = 4.0 + ease(explode) * 1.8;
+    rail.position.z = 4.7 + ease(explode) * 2.6;
 
     // trees fade away in the drawing
     L_TREE.visible = paper < 0.98;

@@ -131,6 +131,14 @@ Additive layer on top of the existing site - no content removed.
   the interiors. The 3D does not render while the gallery covers it.
 - Softer golden-hour light in the Materials stage.
 
+## Round 4 (December 2026)
+- The 3D model now follows the studio's own drawings of The Courtyard Villa: trapezoid
+  upper frame with outward-leaning end walls, white louvres on the street side, recessed
+  glass wall with glass balustrade on the garden side, glass ground floor with pivot doors,
+  solid street masses with glazed entrance and steps, pool in the garden to the right,
+  hedge along the right boundary. The hero opens on the garden view of the drawing; the
+  camera orbits to the louvred street corner before the photo gallery.
+
 ## Structure
 ```
 index.html, about.html, contact.html, legal.html, 404.html, projects/*.html
