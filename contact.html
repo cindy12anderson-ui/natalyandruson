@@ -417,6 +417,7 @@ footer{background:linear-gradient(180deg,var(--charcoal2) 0%,#141210 100%);color
 @media(max-width:860px){.studio-approach{padding:52px 24px 60px}.studio-approach-lead{margin-bottom:22px}}
 a.proj-tab{display:inline-block}
 </style>
+<link rel="stylesheet" href="/css/experience.css">
 </head>
 <body>
 
@@ -503,6 +504,24 @@ a.proj-tab{display:inline-block}
           <span class="contact-card-text"><span class="contact-card-label">Facebook</span><span class="contact-card-value">Nataly Andruson Architecture</span></span>
         <span class="sr-only"> (opens in a new window)</span></a>
       </div>
+      <div class="composer" hidden>
+        <h2 class="composer-h">Write to the studio</h2>
+        <p class="composer-note">Your message opens in your own email app, ready to send. Nothing is sent or stored by this website.</p>
+        <form id="composer-form" novalidate>
+          <div class="field"><input id="c-name" name="name" type="text" autocomplete="name" placeholder=" " required><label for="c-name">Name</label></div>
+          <div class="field field-select"><select id="c-type" name="type"><option value="">Select</option><option>Private residence</option><option>Villa</option><option>Multi-family development</option><option>Commercial interior</option><option>Other</option></select><label for="c-type">Project type</label></div>
+          <div class="field"><input id="c-loc" name="location" type="text" autocomplete="address-level2" placeholder=" "><label for="c-loc">Location</label></div>
+          <div class="field"><textarea id="c-msg" name="message" rows="3" placeholder=" " required></textarea><label for="c-msg">About the project</label></div>
+          <p class="composer-error" role="alert"></p>
+          <button type="submit" class="composer-btn">Compose email<i aria-hidden="true"></i></button>
+        </form>
+        <div class="composer-done" hidden>
+          <svg class="composer-seal" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true"><circle cx="32" cy="32" r="30"/><path d="M21 33l7.5 7.5L44 25"/></svg>
+          <p class="composer-done-h">Your email is ready</p>
+          <p>Your email app has opened with the message prepared. Send it from there to reach the studio.</p>
+          <button type="button" class="composer-again">Write another message</button>
+        </div>
+      </div>
     </div>
   </div>
 </div>
@@ -557,6 +576,7 @@ a.proj-tab{display:inline-block}
 
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 <script src="/app.js" defer></script>
+<script src="/js/motion.js" defer></script>
 
 </body>
 </html>

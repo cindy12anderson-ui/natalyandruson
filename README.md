@@ -81,11 +81,35 @@ Old links with `#/` (for example `/#/projects/bronze`) are forwarded by `app-ini
 6. If analytics (e.g. Google Analytics) is ever added, a cookie consent banner and a
    Privacy Policy update are required first.
 
+## 3D experience (November 2026)
+Additive layer on top of the existing site - no content removed.
+- **Home: "From concept to reality"** - a pinned, scroll-driven 3D story (Three.js) of a
+  model inspired by The Courtyard Villa: maquette hero with mouse-driven camera and sun
+  (shadows move with the cursor) -> plan drawing -> walls rise -> exploded layers with labels
+  -> materials -> gold-edged wipe into the real visualisation -> the original interior
+  slideshow. Short logo curtain on entry.
+- **Fallback:** without WebGL2, or with "reduce motion" on, the home page shows the
+  original photo hero exactly as before (decided in `app-init.js` before first paint; a
+  6-second safety net in `app.js` also falls back if the 3D module never starts).
+- **All pages:** masked word reveals on headlines, cinematic parallax, clip-path image
+  reveals, gentle 3D tilt on home project tiles, smooth page-to-page transitions (View
+  Transitions; ignored by browsers without support), softer lightbox.
+- **Project pages:** cover entrance + parallax, staggered gallery reveals, and a new
+  "Next Project" panel linking the 10 projects in tab order.
+- **Contact:** entrance sequence, plus "Write to the studio" - a form that composes an
+  email in the visitor's own mail app (`mailto:`). Nothing is sent to or stored by the site,
+  so the Privacy Policy and CSP (`form-action 'none'`) stay accurate.
+- Files: `css/experience.css`, `js/motion.js` (GSAP + ScrollTrigger, all pages),
+  `js/cine.js` (Three.js, home only, ES module). Both are bundles built from
+  `_build/src` with `npm run build` - edit the sources there, not the bundles.
+- Everything is self-hosted, so the existing CSP (`script-src 'self'`) is unchanged.
+
 ## Structure
 ```
 index.html, about.html, contact.html, legal.html, 404.html, projects/*.html
 app-init.js  - runs first: enables animations, forwards old #/ links
 app.js       - menus, accessibility settings, lightbox, hero, Start a Project
+css/experience.css, js/motion.js, js/cine.js - 3D story and motion layer (see above)
 fonts/       - Cormorant Garamond + Inter (woff2) and their licences
 images/      - name-800/1600/2400.webp per photo, logos, og-image.jpg, og/<project>.jpg
 sitemap.xml, robots.txt, vercel.json

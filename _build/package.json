@@ -1,0 +1,21 @@
+{
+  "name": "_build",
+  "version": "1.0.0",
+  "description": "",
+  "main": "index.js",
+  "scripts": {
+    "build": "node build.mjs"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "dependencies": {
+    "esbuild": "^0.24.0",
+    "gsap": "^3.13.0",
+    "three": "^0.170.0"
+  },
+  "private": true,
+  "devDependencies": {
+    "axe-core": "^4.10.2"
+  }
+}

@@ -1,6 +1,15 @@
 /* Runs before the page renders: enables reveal animations and forwards old #/ links to the new clean URLs. */
 (function () {
-  document.documentElement.classList.add('js');
+  var de = document.documentElement;
+  de.classList.add('js');
+  // Home page: decide before first paint whether the 3D story can run (WebGL2, motion allowed).
+  try {
+    var path = location.pathname.replace(/\/index(\.html)?$/, '/');
+    if (path === '/' && !(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches)) {
+      var c = document.createElement('canvas');
+      if (window.WebGL2RenderingContext && c.getContext('webgl2')) de.classList.add('cine-ok');
+    }
+  } catch (e) {}
   var h = location.hash || '';
   if (h.indexOf('#/') !== 0) return;
   var p = h.slice(2).split('/').filter(Boolean);

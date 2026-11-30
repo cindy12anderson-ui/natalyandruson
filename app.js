@@ -109,8 +109,11 @@
     var item = lbGallery[lbIndex];
     if (!item) return;
     var imgEl = $('#lb-img');
+    imgEl.classList.remove('lb-anim');
+    void imgEl.offsetWidth;
     imgEl.src = item.src;
     imgEl.alt = item.alt;
+    imgEl.classList.add('lb-anim');
     $('#lb-counter').textContent = (lbIndex + 1) + ' / ' + lbGallery.length;
   }
   lb.addEventListener('click', function (e) { if (e.target === lb) closeLightbox(); });
@@ -198,8 +201,14 @@
     h.focus();
   });
 
-  /* ---------- Hero parallax (motion allowed) ---------- */
-  if (!reduceMotion) {
+  /* ---------- 3D story safety net: if the module never starts, show the photo hero ---------- */
+  var de = document.documentElement;
+  if (de.classList.contains('cine-ok')) {
+    setTimeout(function () { if (!de.classList.contains('cine-live')) de.classList.remove('cine-ok'); }, 6000);
+  }
+
+  /* ---------- Hero parallax (motion allowed; the 3D story handles its own overlay) ---------- */
+  if (!reduceMotion && !de.classList.contains('cine-ok')) {
     var heroMarkInner = $('#hero-mark-inner'), heroEl = $('.hero');
     var parallax = function () {
       if (!heroMarkInner || !heroEl || false) return;
