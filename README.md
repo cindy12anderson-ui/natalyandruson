@@ -120,6 +120,17 @@ Additive layer on top of the existing site - no content removed.
   lightbox blur and "02 / 10" counter.
 - Build tooling updated (esbuild 0.25, `npm audit`: 0 vulnerabilities).
 
+## Round 3 (December 2026)
+- **Logo:** `images/logo.svg` is a vector trace of `logo_footer.png` (kept), so the monogram
+  stays sharp at larger sizes. Nav lockup: 42px monogram, gold hairline, name stacked in two
+  lines (36px on phones); larger in the footer and the entrance curtain. If the original
+  vector logo from the designer is available, replace `images/logo.svg` with it.
+- **Story timing:** the 3D stages take about 40% less scrolling. The Visualisation stage is
+  now a gallery of five Courtyard Villa images (cantilever, garden facade, louvred screen,
+  pool terrace, Calacatta island) with slow near/far drift, a counter and shot names, before
+  the interiors. The 3D does not render while the gallery covers it.
+- Softer golden-hour light in the Materials stage.
+
 ## Structure
 ```
 index.html, about.html, contact.html, legal.html, 404.html, projects/*.html

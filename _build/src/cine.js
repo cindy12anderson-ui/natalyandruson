@@ -56,7 +56,7 @@ function boot() {
   const SKY = {
     hero: [new Color('#E7E2DA'), new Color('#F1E7D8')],
     paper: [new Color('#F7F4EF'), new Color('#F7F4EF')],
-    real: [new Color('#C6D5DC'), new Color('#ECD9BC')]
+    real: [new Color('#C9D7DE'), new Color('#EFE3CF')]
   };
   const skyTop = new Color(), skyHor = new Color();
   scene.fog = new Fog(skyHor.clone(), 55, 120);
@@ -68,8 +68,8 @@ function boot() {
 
   /* ---------------- lights ---------------- */
   const hemi = new HemisphereLight('#fbf8f2', '#cdc4b6', 1.0);
-  const HEMI_SKY = [new Color('#fbf8f2'), new Color('#F3E6D3')], HEMI_GND = [new Color('#cdc4b6'), new Color('#B9A58A')];
-  const SUN_C = [new Color('#ffe8cc'), new Color('#FFD3A0')];
+  const HEMI_SKY = [new Color('#fbf8f2'), new Color('#F3E6D3')], HEMI_GND = [new Color('#cdc4b6'), new Color('#C2B49E')];
+  const SUN_C = [new Color('#ffe8cc'), new Color('#FFE0BE')];
   scene.add(hemi);
   const sun = new DirectionalLight('#fff0da', 3.2);
   sun.castShadow = true;
@@ -99,7 +99,7 @@ function boot() {
   const mTerrace = mat('#ECE8E1', '#E2DBCF', { r: 0.85 });
   const mSite = mat('#E8E4DC', '#D8CDB8');
   const mWall = mat('#E9E5DE', '#CDBFAA');
-  const mFin = mat('#F5F3EF', '#B88A5A', { r: 0.7 });
+  const mFin = mat('#F5F3EF', '#B0916E', { r: 0.7 });
   const mTrunk = mat('#E6E1D8', '#8A7B67');
   const mLeaf = mat('#F1EEE8', '#7E8A5E', { r: 1 });
   const mCoping = mat('#F3F0EA', '#ECE7DE');
@@ -284,7 +284,7 @@ function boot() {
   const cue = root.querySelector('.cine-cue');
   const shade = root.querySelector('.cine-shade');
   const wipeEdge = root.querySelector('.cine-wipe');
-  const capRanges = [[0.09, 0.12, 0.23, 0.26], [0.26, 0.29, 0.41, 0.44], [0.44, 0.47, 0.61, 0.64], [0.64, 0.67, 0.795, 0.825], [0.83, 0.855, 0.89, 0.915], [0.92, 0.95, 1.1, 1.2]];
+  const capRanges = [[0.09, 0.12, 0.23, 0.26], [0.26, 0.29, 0.41, 0.44], [0.44, 0.47, 0.61, 0.64], [0.64, 0.67, 0.795, 0.825], [0.83, 0.855, 0.9, 0.915], [0.92, 0.95, 1.1, 1.2]];
   const labelAnchors = [
     { g: L_ROOF, v: new Vector3(11.5, 0.42, 5.0) },
     { g: L_UP, v: new Vector3(11.5, 1.9, 5.0) },
@@ -298,8 +298,12 @@ function boot() {
   };
 
   // photo / slideshow are loaded lazily as the end of the story approaches
-  const photoImg = photo && photo.querySelector('img');
+  const shots = Array.prototype.slice.call(root.querySelectorAll('.cine-shot-box')).map((box) => ({ box, img: box.querySelector('img'), name: box.dataset.name, tf: '' }));
+  const shotN = root.querySelector('.cine-shot-n');
+  const shotName = root.querySelector('.cine-shot-name');
+  const shotBar = root.querySelector('.cine-shot-bar i');
   let photoLoaded = false;
+  let covered = false;
 
   /* ---------------- state ---------------- */
   let target = 0, prog = 0, lastProg = -1;
@@ -334,7 +338,18 @@ function boot() {
   const tmpC = new Color();
   const v3 = new Vector3();
 
-  function apply(p, now) {
+  // new scroll timeline -> the original story timeline (q): a faster 3D section, then a held
+  // "Visualisation" stage that becomes a gallery of the villa, then the interiors
+  const G0 = 0.53, G1 = 0.88;
+  function toStory(P) {
+    if (P < 0.48) return (P / 0.48) * 0.83;
+    if (P < G0) return 0.83 + ((P - 0.48) / (G0 - 0.48)) * 0.065;
+    if (P < G1) return 0.895;
+    return 0.895 + ((P - G1) / (1 - G1)) * 0.105;
+  }
+  function apply(P, now) {
+    const p = toStory(P);
+    const g = seg(P, G0, G1); // gallery progress
     const te = clamp((now - t0) / 1000 / ENTRANCE); // entrance 0..1
     const ent = easeOut(te);
 
@@ -394,7 +409,7 @@ function boot() {
     scene.fog.color.copy(skyHor);
     hemi.color.copy(HEMI_SKY[0]).lerp(HEMI_SKY[1], real);
     hemi.groundColor.copy(HEMI_GND[0]).lerp(HEMI_GND[1], real);
-    renderer.toneMappingExposure = 1 + 0.08 * real;
+    renderer.toneMappingExposure = 1 + 0.04 * real;
 
     // golden hour: the sun drops and swings slowly while the materials appear
     const az = lerp(-0.55, -0.95, real) + seg(p, 0.64, 0.84) * 0.35 + smx * 0.45;
@@ -458,10 +473,34 @@ function boot() {
       }
     }
     setO(canvas, 1 - toInteriors);
-    if (!photoLoaded && p > 0.6 && photoImg) {
+    covered = photoO >= 1 && toInteriors <= 0; // the photos hide the 3D completely
+
+    // villa gallery: each shot dissolves in over the previous one and drifts slowly (near <-> far)
+    const n = shots.length;
+    let cur = 0;
+    for (let i = 0; i < n; i++) {
+      const el = shots[i];
+      if (i > 0) setO(el.box, ease(seg(g, i / n - 0.06, i / n + 0.06)));
+      if (g >= i / n) cur = i;
+      const t = clamp((g - (i - 0.2) / n) / (1.4 / n));
+      const zoomOut = i % 2 === 0;
+      const sc = zoomOut ? lerp(1.14, 1.0, t) : lerp(1.0, 1.12, t);
+      const tx = (i % 2 ? -1 : 1) * lerp(-2.2, 2.2, t);
+      const tf = 'translate3d(' + tx.toFixed(2) + '%,0,0) scale(' + sc.toFixed(4) + ')';
+      if (el.tf !== tf) { el.img.style.transform = tf; el.tf = tf; }
+    }
+    if (shotN && shotN.__cur !== cur) {
+      shotN.__cur = cur;
+      shotN.textContent = String(cur + 1).padStart(2, '0') + ' / ' + String(n).padStart(2, '0');
+      shotName.textContent = shots[cur].name;
+      shotBar.style.transform = 'scaleX(' + ((cur + 1) / n).toFixed(3) + ')';
+    }
+    if (!photoLoaded && p > 0.45) {
       photoLoaded = true;
-      if (photoImg.dataset.srcset) photoImg.srcset = photoImg.dataset.srcset;
-      if (photoImg.dataset.src) photoImg.src = photoImg.dataset.src;
+      shots.forEach((sh) => {
+        if (sh.img.dataset.srcset) sh.img.srcset = sh.img.dataset.srcset;
+        if (sh.img.dataset.src) sh.img.src = sh.img.dataset.src;
+      });
     }
 
     // exploded-view labels
@@ -484,7 +523,7 @@ function boot() {
     const dt = Math.min(0.05, (now - lastT) / 1000);
     lastT = now;
     measure();
-    const k = 1 - Math.exp(-dt * 8);
+    const k = 1 - Math.exp(-dt * 10);
     prog += (target - prog) * k;
     if (Math.abs(target - prog) < 0.00005) prog = target;
     smx += (mx - smx) * (1 - Math.exp(-dt * 2.6));
@@ -496,7 +535,7 @@ function boot() {
       const tA = performance.now();
       apply(prog, now);
       const tB = performance.now();
-      renderer.render(scene, camera);
+      if (!covered) renderer.render(scene, camera);
       if (stats) { stats.apply += tB - tA; stats.render += performance.now() - tB; stats.n++; stats.calls = renderer.info.render.calls; }
       lastProg = prog;
       adapt(now);

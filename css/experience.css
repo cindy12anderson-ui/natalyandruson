@@ -310,3 +310,36 @@ html.cine-ok .cine:not(.is-interiors) .hero-slide,html.cine-ok .cine:not(.is-int
 
 /* the menu has its own close control; keep its CTA clear */
 html.menu-open .a11y-float{opacity:0;visibility:hidden}
+
+/* =====================================================================
+   Classic lockup: vector monogram, gold hairline, stacked name
+   ===================================================================== */
+.nav .nav-mark{gap:14px!important}
+.nav .nav-logo-mark{height:42px;width:auto;opacity:1}
+.nav .nav-mark-text{display:flex;flex-direction:column;justify-content:center;gap:5px;padding-left:14px;border-left:1px solid rgba(156,124,64,.5);font-family:'Cormorant Garamond',serif;font-size:1.0625rem;font-weight:500;letter-spacing:.3em;line-height:1;color:var(--charcoal);white-space:nowrap}
+.nav .nav-mark-last{margin-left:0}
+.nav-mark:hover .nav-logo-mark{transform:scale(1.04)}
+.nav-logo-mark{transition:transform .6s cubic-bezier(.2,.7,.2,1)}
+@media(max-width:860px){
+  .nav .nav-mark{gap:11px!important}
+  .nav .nav-logo-mark{height:36px}
+  .nav .nav-mark-text{flex-direction:column;align-items:flex-start;gap:4px;padding-left:11px;font-size:.875rem;letter-spacing:.26em;font-weight:500}
+}
+.foot-mark-row img{height:52px}
+.foot-mark{font-size:1.375rem;letter-spacing:.2em}
+html.cine-ok .cine-curtain img{width:62px}
+@media(max-width:360px){.nav .nav-mark-text span{display:block}.nav .nav-mark-text{font-size:.8125rem;letter-spacing:.22em}}
+
+/* =====================================================================
+   Villa gallery at the end of the story
+   ===================================================================== */
+html.cine-ok .cine{height:760vh}
+@media(max-width:860px){html.cine-ok .cine{height:700vh}}
+.cine-shot-box{position:absolute;inset:0;overflow:hidden;opacity:0}
+.cine-shot-box:first-child{opacity:1}
+.cine-shot-box img{width:100%;height:100%;object-fit:cover;transform-origin:50% 50%;will-change:transform}
+.cine-shot{display:flex;align-items:center;gap:14px;margin-top:20px;font-size:.6875rem;letter-spacing:.2em;text-transform:uppercase;color:rgba(242,238,231,.92)}
+.cine-shot-n{font-family:'Cormorant Garamond',serif;font-size:1rem;letter-spacing:.14em;color:var(--accent)}
+.cine-shot-bar{position:relative;width:64px;height:1px;background:rgba(242,238,231,.3)}
+.cine-shot-bar i{position:absolute;inset:0;background:var(--accent);transform-origin:0 50%;transform:scaleX(.2);transition:transform .9s cubic-bezier(.2,.7,.2,1)}
+.cine-shot-name{transition:opacity .5s}
