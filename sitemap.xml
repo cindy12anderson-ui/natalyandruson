@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
   <url><loc>https://natalyandruson.com/</loc><lastmod>2026-10-15</lastmod></url>
-  <url><loc>https://natalyandruson.com/about</loc><lastmod>2026-10-15</lastmod></url>
+  <url><loc>https://natalyandruson.com/about</loc><lastmod>2026-12-01</lastmod></url>
   <url><loc>https://natalyandruson.com/contact</loc><lastmod>2026-10-15</lastmod></url>
   <url><loc>https://natalyandruson.com/projects/the-linear-apartment</loc><lastmod>2026-10-15</lastmod>
     <image:image><image:loc>https://natalyandruson.com/images/p3_living_shelving_staircase_hero-1600.webp</image:loc></image:image>
@@ -104,11 +104,10 @@
     <image:image><image:loc>https://natalyandruson.com/images/p8_kids_room_headboard-1600.webp</image:loc></image:image>
     <image:image><image:loc>https://natalyandruson.com/images/p8_kids_room_desk-1600.webp</image:loc></image:image>
   </url>
-  <url><loc>https://natalyandruson.com/projects/the-travertine-apartment</loc><lastmod>2026-10-15</lastmod>
-    <image:image><image:loc>https://natalyandruson.com/images/p9_kitchen_dining_pendant_hero-1600.webp</image:loc></image:image>
+  <url><loc>https://natalyandruson.com/projects/the-travertine-apartment</loc><lastmod>2026-12-01</lastmod>
+    <image:image><image:loc>https://natalyandruson.com/images/p9_living_kitchen_side_hero-1600.webp</image:loc></image:image>
     <image:image><image:loc>https://natalyandruson.com/images/p9_kitchen_travertine_wall-1600.webp</image:loc></image:image>
     <image:image><image:loc>https://natalyandruson.com/images/p9_kitchen_corridor-1600.webp</image:loc></image:image>
-    <image:image><image:loc>https://natalyandruson.com/images/p9_panorama_wide_open_plan-1600.webp</image:loc></image:image>
     <image:image><image:loc>https://natalyandruson.com/images/p9_living_dining_wide-1600.webp</image:loc></image:image>
     <image:image><image:loc>https://natalyandruson.com/images/p9_living_dining_square-1600.webp</image:loc></image:image>
     <image:image><image:loc>https://natalyandruson.com/images/p9_living_detail-1600.webp</image:loc></image:image>

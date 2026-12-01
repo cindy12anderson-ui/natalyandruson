@@ -95,3 +95,14 @@ sitemap.xml, robots.txt, vercel.json
 - All copy is in British English, third person (the studio's voice), regular hyphens only.
 - Pages share one template: nav and footer changes must be made in every HTML file,
   so ask for a rebuild for larger edits.
+
+## December 2026 update
+- The Travertine Apartment: new cover image (`p9_living_kitchen_side_hero`, side view of the
+  living, dining and kitchen). The old cover was removed, and so was the gallery image
+  `p9_panorama_wide_open_plan`, a lower-resolution copy of the same render. The gallery now has
+  7 images. Open Graph image, JSON-LD and sitemap updated to match.
+- About: new full-length portrait (`nataly_portrait_full-682.webp`) beside the English text.
+  New Hebrew biography section (`#he`, `lang="he" dir="rtl"`) with a face portrait
+  (`nataly_portrait_face-490.webp`), and an English / עברית switch under the page title.
+  Hebrew uses self-hosted Frank Ruhl Libre and Heebo (Hebrew subset, OFL).
+- Fixed: JSON-LD on every page pointed to a missing portrait file (`nataly_milan-1600.webp`).
