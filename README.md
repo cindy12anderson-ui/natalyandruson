@@ -106,3 +106,10 @@ sitemap.xml, robots.txt, vercel.json
   (`nataly_portrait_face-490.webp`), and an English / עברית switch under the page title.
   Hebrew uses self-hosted Frank Ruhl Libre and Heebo (Hebrew subset, OFL).
 - Fixed: JSON-LD on every page pointed to a missing portrait file (`nataly_milan-1600.webp`).
+
+## December 2026 update (2)
+- About: full-length portrait removed; the face portrait now sits beside the English text
+  (with a thin gold frame). The Hebrew section is text only.
+- About: one font for all content - Inter for English, Heebo (its Hebrew counterpart) for
+  Hebrew. Only the "NATALY ANDRUSON" name keeps the serif brand font. Frank Ruhl Libre removed.
+- JSON-LD person image now points to `nataly_portrait_face-490.webp`.
