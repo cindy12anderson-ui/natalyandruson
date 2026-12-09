@@ -59,7 +59,9 @@ def comp(frame, overlay, gradient=True, zoom=1.0):
 def flash(f, amt):
     return f * (1 - amt) + np.array([255, 253, 242], np.float32) * amt
 
-frames = []
+class _F(list):
+    def append(self, f): super().append(np.clip(f, 0, 255).astype(np.uint8))
+frames = _F()
 CG, CGi, J = 'CG-500.ttf', 'CG-500i.ttf', 'Jost-500.ttf'
 h1 = font(CG, 96); h1i = font(CGi, 100)
 small = font(J, 34)
@@ -119,7 +121,7 @@ l2 = 'unforgettable.'; d.text(((W - d.textlength(l2, font=fb)) / 2, 1100), l2, f
 l3 = 'INSTANT MEMORIES  ·  REAL CONNECTIONS'; f3 = font('Jost-400.ttf', 38)
 d.text(((W - d.textlength(l3, font=f3)) / 2, 1290), l3, font=f3, fill=GREEN)
 cardf = np.asarray(card).astype(np.float32)
-last = frames[-1]
+last = frames[-1].astype(np.float32)
 for i in range(int(2.6 * FPS)):
     t = i / FPS
     if t < 0.12: f = flash(last, t / 0.12)
@@ -135,7 +137,7 @@ p = subprocess.Popen(['ffmpeg', '-v', 'error', '-y', '-f', 'rawvideo', '-pix_fmt
                       '-preset', 'medium', tmpv], stdin=subprocess.PIPE)
 for f in frames:
     g = rng.normal(0, 3.0, (H // 2, W // 2, 1)).repeat(2, 0).repeat(2, 1)
-    p.stdin.write(np.clip(f + g, 0, 255).astype(np.uint8).tobytes())
+    p.stdin.write(np.clip(f.astype(np.float32) + g, 0, 255).astype(np.uint8).tobytes())
 p.stdin.close(); p.wait()
 
 # SFX: shutter click + eject whir at 0s, flash pop at each cut (synthesised, royalty-free)
